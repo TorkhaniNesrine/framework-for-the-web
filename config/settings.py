@@ -42,7 +42,19 @@ INSTALLED_APPS = [
     'ExpeditionApp',
     'OffreApp',
     'VehiculeApp',
+    'rest_framework',
+    'django_filters',
+    'rest_framework.authtoken',
 ]
+
+REST_FRAMEWORK = {
+# ... filtres et pagination du workshop précédent : à conserver ...
+'DEFAULT_AUTHENTICATION_CLASSES': [
+'rest_framework.authentication.TokenAuthentication',
+'rest_framework.authentication.SessionAuthentication',
+'rest_framework.authentication.BasicAuthentication',
+],
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
